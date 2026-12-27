@@ -110,6 +110,19 @@ class SmartMeterCoordinator(DataUpdateCoordinator[SmartMeterData]):
         latest_kwh = next((v.kwh for v in values if v.day == latest_day), None)
         if latest_kwh is None and last is not None and latest_day == after_day:
             latest_kwh = self.data.latest_kwh if self.data else None
+        if latest_kwh is None and latest_day is not None:
+            # Nach einem Neustart gibt es noch keine Daten im Speicher und keinen
+            # neuen Tag: den Wert des letzten Tages einmal gezielt nachladen.
+            try:
+                one = await self._client.async_get_daily_values(
+                    self._zaehlpunkt, latest_day, latest_day
+                )
+            except ApiAuthError as err:
+                raise ConfigEntryAuthFailed(str(err)) from err
+            except ApiError as err:
+                _LOGGER.debug("Wiener Netze: letzter Tag nicht abrufbar: %s", err)
+            else:
+                latest_kwh = next((v.kwh for v in one if v.day == latest_day), None)
 
         diff = await self._async_difference(latest_day, latest_kwh)
         return SmartMeterData(latest_day, latest_kwh, diff)
