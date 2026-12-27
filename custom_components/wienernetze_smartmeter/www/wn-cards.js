@@ -440,8 +440,9 @@
       const dim = new Date(last.date.getFullYear(), last.date.getMonth() + 1, 0).getDate();
       const sumKwh = thisM.reduce((s, x) => s + x.kwh, 0);
       const proj = (sumKwh / thisM.length) * dim * p + base;
-      body.innerHTML = `<div class="big">${money(sumKwh * p)}<small>${monthLong(last.date)} bisher (${nf0.format(sumKwh)} kWh)</small></div>
-        <div class="sub">nur Energiekosten, Preis ${nf2.format(p)} ${cur}/kWh</div>`;
+      const soFar = sumKwh * p + (base * thisM.length) / dim;
+      body.innerHTML = `<div class="big">${money(soFar)}<small>${monthLong(last.date)} bisher (${nf0.format(sumKwh)} kWh)</small></div>
+        <div class="sub">${base > 0 ? 'inkl. anteiligem Grundpreis' : 'nur Energiekosten'}, Preis ${nf2.format(p)} ${cur}/kWh</div>`;
       const kv = document.createElement('div');
       kv.className = 'kv';
       const cfg = this._config;

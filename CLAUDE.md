@@ -14,6 +14,6 @@ Inoffizielle HA-Integration (Domain `wienernetze_smartmeter`) für den Smart Met
 - Bei Änderungen an Karten `VERSION` in `custom_components/wienernetze_smartmeter/__init__.py` und `manifest.json` erhöhen (Cache-Busting).
 
 ## Offen
-- Release `v1.0.0` auf GitHub anlegen (HACS nutzt Releases).
+- Releases pro Version auf GitHub anlegen (HACS erkennt Updates damit zuverlässig); aktuell v1.0.2.
 - Historie-Backfill (`BACKFILL_DAYS = 60`) bei Bedarf erhöhen.
 - Standard des Vergleichssensors (`sensor.gesamtenergie`) ist ein Eigenwert des Autors, für andere Nutzer neutralisieren.

@@ -19,7 +19,7 @@ PLATFORMS = [Platform.SENSOR]
 
 CARDS_URL = f"/{DOMAIN}"
 CARD_FILES = ("wn-heatmap-card.js", "wn-cards.js")
-VERSION = "1.0.0"
+VERSION = "1.0.2"
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
