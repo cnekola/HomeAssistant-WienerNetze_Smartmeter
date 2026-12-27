@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--primary-color:#03a9f4;--accent-color:#ff9800;--primary-text-color:#e1e1e1;--secondary-text-color:#9b9b9b;--card-background-color:#1c1c1c;--divider-color:rgba(255,255,255,.12);--ha-card-border-radius:12px;--success-color:#43a047;--error-color:#db4437;--warning-color:#ffa600}
+body{background:#111;margin:0;padding:20px;font-family:Roboto,Arial,sans-serif;color:#e1e1e1;width:760px}
+ha-card{display:block;background:var(--card-background-color);border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.4);overflow:hidden}
+.w{margin-bottom:16px}
+</style></head><body>
+<div id="root"></div>
+<script>
+const ZP='DEMO000000000000000000000000';
+function rnd(i){let x=Math.sin(i*9301+49297)*233280;return x-Math.floor(x);}
+const now=new Date(); const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const hourly=[],peak=[];
+for(let d=420;d>=1;d--){const day=new Date(today);day.setDate(day.getDate()-d);const wk=(day.getDay()+6)%7;
+ for(let h=0;h<24;h++){const base=0.09+(h>=6&&h<9?0.18:0)+(h>=17&&h<22?0.45+(wk>=5?0.2:0):0)+(wk>=5&&h>=10&&h<16?0.25:0)+rnd(d*24+h)*0.12;
+  const s=new Date(day);s.setHours(h,0,0,0);const v=base*(1+(day.getMonth()>9||day.getMonth()<2?0.35:0));
+  hourly.push({start:s.toISOString(),change:v});peak.push({start:s.toISOString(),max:v*3.2+rnd(d*7+h)*0.6+(d==17&&h==19?3.2:0)});}}
+const stat={};stat['wienernetze_smartmeter:'+ZP+'_hourly']=hourly;stat['wienernetze_smartmeter:'+ZP+'_peak']=peak;
+const hass={callWS:async(m)=>{
+ if(m.type==='recorder/list_statistic_ids')return [{statistic_id:'wienernetze_smartmeter:'+ZP+'_hourly'},{statistic_id:'wienernetze_smartmeter:'+ZP+'_peak'}];
+ if(m.type==='recorder/statistics_during_period'){const out={};const a=new Date(m.start_time),b=new Date(m.end_time);
+  for(const id of m.statistic_ids){const src=stat[id]||[];
+   if(m.period==='hour')out[id]=src.filter(r=>{const t=new Date(r.start);return t>=a&&t<b});
+   else{const g=new Map();let sum=0;for(const r of src){const t=new Date(r.start);if(t<a||t>=b)continue;const k=new Date(t.getFullYear(),t.getMonth(),t.getDate()).toISOString();
+     if(!g.has(k))g.set(k,{start:k,change:0,max:0});const o=g.get(k);o.change+=r.change||0;o.max=Math.max(o.max,r.max||0);}out[id]=[...g.values()];}}
+  return out;}},states:{}};
+const cfg=JSON.parse(decodeURIComponent(location.hash.slice(1)||'%5B%5D'));
+const root=document.getElementById('root');
+function mount(tag,c){const el=document.createElement(tag);el.className='w';el.setConfig(c);root.append(el);el.hass=hass;}
+window.addEventListener('load',()=>{ for(const [t,c] of cfg) mount(t,c); });
+</script>
+<script src="../custom_components/wienernetze_smartmeter/www/wn-cards.js"></script>
+<script src="../custom_components/wienernetze_smartmeter/www/wn-heatmap-card.js"></script>
+</body></html>

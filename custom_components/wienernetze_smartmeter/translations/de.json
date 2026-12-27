@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Wiener Netze Smart Meter",
+        "description": "Wie willst du dich verbinden?",
+        "menu_options": {
+          "portal": "Mit Benutzer und Passwort (Smart Meter-Webportal)",
+          "api": "Mit der offiziellen API (Client-ID, Secret, API-Key)"
+        }
+      },
+      "meter": {
+        "title": "Zählpunkt und Vergleich",
+        "description": "Der Vergleichssensor ist deine eigene Gesamtenergie (kWh). Optional: PV-Erzeugung, damit der Eigenverbrauch des Balkonkraftwerks berücksichtigt wird.",
+        "data": {
+          "zaehlpunkt": "Zählpunkt",
+          "reference_entity": "Eigene Gesamtenergie (kWh)",
+          "pv_entity": "PV-Erzeugung (kWh, optional)"
+        }
+      },
+      "portal": {
+        "title": "Anmeldung im Smart Meter-Webportal",
+        "description": "Dieselben Zugangsdaten wie auf smartmeter-web.wienernetze.at. Geschäftspartnernummer und Zählpunkt nur eintragen, wenn die automatische Suche scheitert.",
+        "data": {
+          "username": "Benutzername oder E-Mail",
+          "password": "Passwort",
+          "business_partner": "Geschäftspartnernummer (optional)",
+          "manual_zaehlpunkt": "Zählpunkt (optional)"
+        }
+      },
+      "api": {
+        "title": "Offizielle API",
+        "description": "Client-ID und Client-Secret aus dem Smart Meter-Businessportal, API-Key aus dem Developer Portal.",
+        "data": {
+          "client_id": "Client-ID",
+          "client_secret": "Client-Secret",
+          "api_key": "API-Key"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Anmeldung abgelehnt. Zugangsdaten prüfen.",
+      "cannot_connect": "Verbindung oder API nicht verfügbar.",
+      "no_meter_points": "Keine Zählpunkte gefunden."
+    },
+    "abort": {
+      "already_configured": "Dieser Zählpunkt ist schon eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vergleichssensoren",
+        "data": {
+          "reference_entity": "Eigene Gesamtenergie (kWh)",
+          "pv_entity": "PV-Erzeugung (kWh, optional)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "latest_kwh": {
+        "name": "Netzbezug letzter Tag"
+      },
+      "latest_day": {
+        "name": "Letzter Datenstand"
+      },
+      "unmeasured_kwh": {
+        "name": "Nicht gemessener Verbrauch letzter Tag"
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "domain": "wienernetze_smartmeter",
+  "name": "Wiener Netze Smart Meter",
+  "codeowners": [
+    "@cnekola"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "recorder",
+    "http",
+    "frontend"
+  ],
+  "documentation": "https://github.com/cnekola/HomeAssistant-WienerNetze_Smartmeter",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/cnekola/HomeAssistant-WienerNetze_Smartmeter/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
